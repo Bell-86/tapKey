@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qrcodekey.netlify.app — ჭკვიანი QR & NFC ბრელოკები</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0yMSAyLWMyIDJtLTE5LjYxIDkuNjFhNS41IDUuNSAwIDEgMSA3Ljc3OC03Ljc3OCw1LjUgNS41IDAgMCAxLTcuNzc4IDcuNzc4Wk0xNS41IDcuNSAxOSAxMWwyLTItMy0zIi8+PC9zdmc+">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary: #111827;
+            --accent: #2563eb;
+            --success: #16a34a;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        .container { max-width: 480px; margin: 0 auto; padding: 20px; }
+        .card { background: var(--card); border-radius: 20px; padding: 28px 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); text-align: center; margin-top: 15px; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+        .badge { display: inline-block; background: #dbeafe; color: var(--accent); padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+        h1 { font-size: 24px; line-height: 1.25; margin-bottom: 12px; color: var(--primary); }
+        p.desc { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+        .features { text-align: left; margin-bottom: 20px; background: #f9fafb; padding: 16px; border-radius: 14px; }
+        .features li { list-style: none; margin-bottom: 10px; font-size: 14px; display: flex; align-items: flex-start; gap: 8px; }
+        .features li:last-child { margin-bottom: 0; }
+        
+        .order-form { text-align: left; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
+        .order-form h3 { font-size: 18px; margin-bottom: 12px; text-align: center; }
+        input { width: 100%; padding: 12px; margin-bottom: 10px; border: 1.5px solid #e5e7eb; border-radius: 10px; font-size: 15px; }
+        input:focus { outline: none; border-color: var(--accent); }
+        
+        .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; margin-bottom: 10px; border: none; cursor: pointer; text-align: center; transition: 0.2s; }
+        .btn:hover { opacity: 0.92; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-accent { background: var(--accent); color: #fff; }
+        .btn-call { background: var(--success); color: #fff; }
+        .btn-whatsapp { background: #25D366; color: #fff; }
+        .btn-outline { background: transparent; border: 1.5px solid #e5e7eb; color: var(--text); }
+        
+        .icon { width: 18px; height: 18px; flex-shrink: 0; }
+        .check-icon { width: 18px; height: 18px; color: var(--success); flex-shrink: 0; margin-top: 2px; }
+
+        .avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 34px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .alert-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px; border-radius: 12px; font-size: 14px; margin-bottom: 18px; }
+        .plate { display: inline-block; border: 2px solid #111; padding: 4px 12px; border-radius: 6px; font-weight: 800; margin-bottom: 16px; font-size: 15px; }
+        .loader { font-size: 16px; color: var(--muted); padding: 40px 0; }
+        .hidden { display: none; }
+
+        .qr-preview { background: #fff; padding: 20px; border: 2px dashed #e5e7eb; border-radius: 16px; margin: 16px auto; display: inline-block; }
+        .qr-preview svg { width: 220px; height: 220px; display: block; }
+        .qr-link-text { font-size: 12px; color: var(--muted); word-break: break-all; margin-bottom: 16px; background: #f9fafb; padding: 8px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="loader-view" class="card hidden">
+        <div class="loader">იტვირთება პროფილი...</div>
+    </div>
+
+    <!-- 1. მთავარი გვერდი -->
+    <div id="landing-view" class="card">
+        <div class="logo">qrcodekey.netlify.app</div>
+        <span class="badge">QR + NFC ტექნოლოგია</span>
+        <h1>ჭკვიანი ბრელოკი შენი საკონტაქტო ინფორმაციით</h1>
+        <p class="desc">დაიცავი გასაღები დაკარგვისგან ან გააზიარე კონტაქტი ერთი შეხებით.</p>
+        
+        <ul class="features">
+            <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>NFC ჩიპი:</strong> მუშაობს ტელეფონის მიდებით</span>
+            </li>
+            <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>ლაზერული QR კოდი:</strong> არ იშლება და არ იკაწრება</span>
+            </li>
+            <li>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>ფასი:</strong> 15 ₾ </span>
+            </li>
+        </ul>
+
+        <a href="?id=demo" class="btn btn-outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            ნახე დემო პროფილი
+        </a>
+
+        <div class="order-form">
+            <h3>შეუკვეთე ახლავე</h3>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <input type="text" id="o-name" placeholder="სახელი და გვარი *" required>
+                <input type="tel" id="o-phone" placeholder="ტელეფონის ნომერი *" required>
+                <input type="text" id="o-plate" placeholder="სასურველი ტექსტი">
+                <input type="text" id="o-address" placeholder="თქვენი ქალაქი *" required>
+                <button type="submit" id="submitBtn" class="btn btn-primary"> დააფიქსირეთ მოთხოვნა, გადმოგირეკავთ!</button>
+            </form>
+            <p id="orderSuccess" class="hidden" style="color: var(--success); font-weight: 600; text-align: center; margin-top: 10px;">
+                შეკვეთა მიღებულია! მალე დაგიკავშირდებით.
+            </p>
+        </div>
+    </div>
+
+    <!-- 2. კლიენტის პროფილი -->
+    <div id="profile-view" class="card hidden">
+        <div class="avatar" id="p-avatar">G</div>
+        <h1 id="p-name">სახელი</h1>
+        <div class="plate" id="p-plate"></div>
+        <div class="alert-box" id="p-message"></div>
+
+        <a href="#" id="btn-call" class="btn btn-call">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            დარეკვა
+        </a>
+        <a href="#" id="btn-wa" target="_blank" class="btn btn-whatsapp">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            WhatsApp-ზე მოწერა
+        </a>
+        <button onclick="downloadVCard()" class="btn btn-outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            კონტაქტის შენახვა
+        </button>
+        <button onclick="shareLocation()" class="btn btn-outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            ლოკაციის გაგზავნა (SMS)
+        </button>
+        
+        <div style="margin-top: 15px;">
+            <a href="?" style="font-size: 13px; color: var(--muted);">← მთავარ გვერდზე დაბრუნება</a>
+        </div>
+    </div>
+
+    <!-- 3. ჩაშენებული QR გენერატორი -->
+    <div id="qr-admin-view" class="card hidden">
+        <span class="badge">ადმინის პანელი</span>
+        <h1>QR კოდის გენერატორი</h1>
+        <p class="desc" style="margin-bottom: 12px;">ჩაწერეთ კლიენტის ID (როგორც Google Sheets-შია):</p>
+        
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <input type="text" id="qr-id-input" placeholder="მაგ: demo ან M1" style="margin-bottom: 0;">
+            <button onclick="updateQRFromInput()" class="btn btn-primary" style="width: auto; padding: 0 18px; margin-bottom: 0;">შექმნა</button>
+        </div>
+
+        <div class="qr-preview" id="qr-container"></div>
+        <div class="qr-link-text" id="qr-target-url"></div>
+
+        <button onclick="downloadQRSVG()" class="btn btn-accent">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            SVG გადმოწერა (ლაზერისთვის)
+        </button>
+        <button onclick="downloadQRPNG()" class="btn btn-outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            PNG გადმოწერა (სურათი)
+        </button>
+        <button onclick="copyQRLink()" class="btn btn-outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            ლინკის კოპირება (NFC-სთვის)
+        </button>
+
+        <div style="margin-top: 15px;">
+            <a href="?" style="font-size: 13px; color: var(--muted);">← მთავარ გვერდზე დაბრუნება</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrmNOoSV5WREQoHWTImtFuLz_8Lx_76xo-lq5eHnOltv9UjR_5dEe57zjKTC_WoNQNhw/exec";
+    const PUB_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSjK57RSl_FZ9lm0qfnbtfJjZphM6pdpBOHI61mIMiysoL2-da1bny-JOmdE3KekWdBCNyxYexhF2_4/pub?gid=0&single=true&output=csv";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const clientId = urlParams.get('id');
+    const qrParam = urlParams.get('qr');
+    let currentClient = null;
+    let currentQRCodeObj = null;
+    let currentQRId = "";
+    let currentFullUrl = "";
+
+    function formatImageUrl(url) {
+        if (!url) return "";
+        const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+            return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+        }
+        return url;
+    }
+
+    function renderProfileUI(data) {
+        currentClient = data;
+        document.getElementById('loader-view').classList.add('hidden');
+        document.getElementById('profile-view').classList.remove('hidden');
+        document.getElementById('p-name').innerText = data.name;
+
+        const avatarEl = document.getElementById('p-avatar');
+        const imgUrl = formatImageUrl(data.photo);
+        if (imgUrl) {
+            avatarEl.innerHTML = `<img src="${imgUrl}" alt="${data.name}" onerror="this.parentElement.innerText='${data.name.charAt(0)}'">`;
+        } else {
+            avatarEl.innerText = data.name.charAt(0);
+        }
+
+        document.getElementById('p-message').innerText = data.message || "გთხოვთ დამიკავშირდეთ მითითებულ ნომერზე.";
+
+        const plateEl = document.getElementById('p-plate');
+        if (data.plate) {
+            plateEl.innerText = data.plate;
+            plateEl.classList.remove('hidden');
+        } else {
+            plateEl.classList.add('hidden');
+        }
+
+        document.getElementById('btn-call').href = `tel:${data.phone}`;
+        const cleanPhone = data.phone.toString().replace(/[^0-9]/g, '');
+        document.getElementById('btn-wa').href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent('გამარჯობა, თქვენი QR ბრელოკი დავასკანერე')}`;
+    }
+
+    function parseCSV(text) {
+        const rows = [];
+        let row = [], val = '', inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+            const c = text[i];
+            if (inQuotes) {
+                if (c === '"' && text[i+1] === '"') { val += '"'; i++; }
+                else if (c === '"') { inQuotes = false; }
+                else { val += c; }
+            } else {
+                if (c === '"') { inQuotes = true; }
+                else if (c === ',') { row.push(val); val = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i+1] === '\n') i++;
+                    row.push(val); rows.push(row); row = []; val = '';
+                } else { val += c; }
+            }
+        }
+        if (val || row.length) { row.push(val); rows.push(row); }
+        return rows;
+    }
+
+    async function fetchClientData(id) {
+        const targetId = id.trim().toLowerCase();
+        // 1. სწრაფი წაკითხვა ოფიციალური გამოქვეყნებული CSV ბმულიდან
+        try {
+            const response = await fetch(PUB_CSV_URL);
+            if (response.ok) {
+                const text = await response.text();
+                const rows = parseCSV(text);
+                for (let i = 0; i < rows.length; i++) {
+                    const c = rows[i];
+                    if (c[0] && c[0].trim().toLowerCase() === targetId) {
+                        return {
+                            found: true,
+                            name: c[1] ? c[1].trim() : "",
+                            phone: c[2] ? c[2].trim() : "",
+                            plate: c[3] ? c[3].trim() : "",
+                            message: c[4] ? c[4].trim() : "",
+                            photo: c[5] ? c[5].trim() : ""
+                        };
+                    }
+                }
+            }
+        } catch (e) {}
+
+        // 2. სარეზერვო არხი (Apps Script) - 100%-იანი გარანტიისთვის
+        const scriptRes = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id.trim())}`);
+        return await scriptRes.json();
+    }
+
+    if (qrParam !== null) {
+        document.getElementById('landing-view').classList.add('hidden');
+        document.getElementById('qr-admin-view').classList.remove('hidden');
+        const initialId = qrParam.trim() || "demo";
+        document.getElementById('qr-id-input').value = initialId;
+        generateQRCode(initialId);
+    } else if (clientId) {
+        document.getElementById('landing-view').classList.add('hidden');
+        const cacheKey = `tapkey_v6_${clientId.toLowerCase()}`;
+        const cachedRaw = localStorage.getItem(cacheKey);
+        let hasCache = false;
+
+        if (cachedRaw) {
+            try {
+                renderProfileUI(JSON.parse(cachedRaw));
+                hasCache = true;
+            } catch (e) {}
+        }
+
+        if (!hasCache) {
+            document.getElementById('loader-view').classList.remove('hidden');
+        }
+
+        fetchClientData(clientId)
+            .then(data => {
+                if (data && data.found) {
+                    localStorage.setItem(cacheKey, JSON.stringify(data));
+                    renderProfileUI(data);
+                } else if (!hasCache) {
+                    alert("პროფილი ვერ მოიძებნა!");
+                    window.location.href = "?";
+                }
+            })
+            .catch(() => {
+                if (!hasCache) {
+                    alert("შეცდომა მონაცემების ჩატვირთვისას.");
+                    window.location.href = "?";
+                }
+            });
+    }
+
+    function generateQRCode(id) {
+        currentQRId = id;
+        const baseUrl = window.location.origin + window.location.pathname;
+        currentFullUrl = `${baseUrl}?id=${encodeURIComponent(id)}`;
+        document.getElementById('qr-target-url').innerText = currentFullUrl;
+
+        const qr = qrcode(0, 'H');
+        qr.addData(currentFullUrl);
+        qr.make();
+        currentQRCodeObj = qr;
+
+        document.getElementById('qr-container').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    }
+
+    function updateQRFromInput() {
+        const val = document.getElementById('qr-id-input').value.trim();
+        if (!val) return alert("გთხოვთ ჩაწეროთ ID!");
+        generateQRCode(val);
+    }
+
+    function downloadQRSVG() {
+        if (!currentQRCodeObj) return;
+        const svgContent = currentQRCodeObj.createSvgTag({ cellSize: 10, margin: 2, scalable: true });
+        const fullSvg = `<?xml version="1.0" encoding="UTF-8"?>
+${svgContent}`;
+        const blob = new Blob([fullSvg], { type: "image/svg+xml;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `QR_${currentQRId}.svg`;
+        a.click();
+    }
+
+    function downloadQRPNG() {
+        if (!currentQRCodeObj) return;
+        const dataUrl = currentQRCodeObj.createDataURL(16, 4);
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = `QR_${currentQRId}.png`;
+        a.click();
+    }
+
+    function copyQRLink() {
+        if (!currentFullUrl) return;
+        navigator.clipboard.writeText(currentFullUrl).then(() => {
+            alert("ლინკი დაკოპირდა: " + currentFullUrl);
+        });
+    }
+
+    function submitOrder(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerText = "იგზავნება...";
+
+        const orderData = {
+            name: document.getElementById('o-name').value,
+            phone: document.getElementById('o-phone').value,
+            plate: document.getElementById('o-plate').value,
+            address: document.getElementById('o-address').value
+        };
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderData)
+        }).then(() => {
+            document.getElementById('orderForm').reset();
+            btn.classList.add('hidden');
+            document.getElementById('orderSuccess').classList.remove('hidden');
+        }).catch(() => {
+            alert("შეცდომა გაგზავნისას, სცადეთ თავიდან.");
+            btn.disabled = false;
+            btn.innerText = "შეკვეთის გაფორმება (29 ₾)";
+        });
+    }
+
+    function downloadVCard() {
+        if (!currentClient) return;
+        const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:${currentClient.name}
+TEL;TYPE=CELL:${currentClient.phone}
+END:VCARD`;
+        const blob = new Blob([vcard], { type: "text/vcard" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${currentClient.name}.vcf`;
+        a.click();
+    }
+
+    function shareLocation() {
+        if (!currentClient) return;
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                const mapLink = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+                const smsBody = encodeURIComponent(`გამარჯობა, ვიპოვე თქვენი ნივთი. ჩემი ლოკაციაა: ${mapLink}`);
+                window.location.href = `sms:${currentClient.phone}?body=${smsBody}`;
+            }, () => {
+                alert("გთხოვთ ჩართოთ ლოკაციის (GPS) წვდომა.");
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
