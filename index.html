@@ -18,25 +18,36 @@
       --green-hover: #059669;
       --border: #334155;
     }
+    body.light-mode {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --green: #059669;
+      --green-hover: #047857;
+      --border: #cbd5e1;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; transition: background 0.25s, color 0.25s; }
     .container { max-width: 720px; margin: 0 auto; padding: 20px 16px; width: 100%; flex: 1; }
     
-    /* Header & Lang Switcher */
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
-    .logo { font-size: 1.25rem; font-weight: 800; color: var(--text); text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; gap: 8px; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--text); text-decoration: none; cursor: pointer; display: flex; align-items: center; }
     .logo span { color: var(--accent); }
-    .lang-switcher { display: flex; gap: 6px; }
-    .lang-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
+    .header-controls { display: flex; align-items: center; gap: 6px; }
+    .lang-switcher { display: flex; gap: 4px; }
+    .lang-btn, .theme-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
     .lang-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .theme-btn { color: var(--text); font-size: 0.95rem; }
 
-    /* Hero */
     .hero { text-align: center; margin-bottom: 32px; }
-    .badge { display: inline-block; background: rgba(59,130,246,0.15); color: #60a5fa; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
+    .badge { display: inline-block; background: rgba(59,130,246,0.15); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
     h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 10px; line-height: 1.25; }
     .hero p { color: var(--muted); font-size: 1rem; max-width: 540px; margin: 0 auto; }
 
-    /* Cards Grid */
     .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
     @media (min-width: 600px) { .grid { grid-template-columns: repeat(3, 1fr); } }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -45,7 +56,6 @@
     .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
     .price-tag { font-weight: 800; color: var(--green); font-size: 1.1rem; margin-bottom: 12px; }
 
-    /* Buttons */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px 16px; border-radius: 12px; border: none; font-size: 0.95rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: 0.2s; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -54,7 +64,6 @@
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 8px; }
     .btn-outline:hover { background: var(--card-hover); }
 
-    /* Order Form */
     .form-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 24px; }
     .form-box h2 { font-size: 1.25rem; margin-bottom: 6px; }
     .form-box .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
@@ -63,22 +72,23 @@
     input, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; }
     input:focus, select:focus { outline: none; border-color: var(--accent); }
     .status-msg { margin-top: 12px; padding: 10px; border-radius: 10px; font-size: 0.9rem; text-align: center; display: none; }
-    .status-ok { background: rgba(16,185,129,0.15); color: #34d399; display: block; }
-    .status-err { background: rgba(239,68,68,0.15); color: #f87171; display: block; }
+    .status-ok { background: rgba(16,185,129,0.15); color: var(--green); display: block; }
+    .status-err { background: rgba(239,68,68,0.15); color: #ef4444; display: block; }
 
-    /* Profile View */
     .profile-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; text-align: center; max-width: 440px; margin: 0 auto; }
     .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 14px; background: var(--bg); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; }
-    .profile-type-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(59,130,246,0.18); color: #60a5fa; margin-bottom: 10px; }
+    .profile-type-pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; background: rgba(59,130,246,0.18); color: var(--accent); margin-bottom: 10px; }
     .profile-name { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
     .profile-plate { font-size: 0.95rem; color: var(--green); font-weight: 700; margin-bottom: 10px; }
     .profile-msg { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; white-space: pre-line; }
     .action-stack { display: flex; flex-direction: column; gap: 10px; }
 
-    /* Admin View */
     .admin-box { max-width: 440px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .id-row { display: flex; gap: 8px; }
+    .id-row input { flex: 1; }
+    .id-row button { width: auto; padding: 0 14px; }
     #qrOutput { margin-top: 18px; text-align: center; display: none; }
-    #qrcode { background: #fff; padding: 14px; border-radius: 12px; display: inline-block; margin-bottom: 12px; }
+    #qrcode { background: #fff; padding: 14px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid var(--border); }
     .hidden { display: none !important; }
 
     footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
@@ -90,14 +100,16 @@
 <div class="container">
   <header>
     <a class="logo" onclick="goHome()">Gipovi<span>.ge</span></a>
-    <div class="lang-switcher">
-      <button class="lang-btn active" id="lang-ka" onclick="setLang('ka')">ქარ</button>
-      <button class="lang-btn" id="lang-en" onclick="setLang('en')">ENG</button>
-      <button class="lang-btn" id="lang-ru" onclick="setLang('ru')">РУС</button>
+    <div class="header-controls">
+      <div class="lang-switcher">
+        <button class="lang-btn active" id="lang-ka" onclick="setLang('ka')">ქარ</button>
+        <button class="lang-btn" id="lang-en" onclick="setLang('en')">ENG</button>
+        <button class="lang-btn" id="lang-ru" onclick="setLang('ru')">РУС</button>
+      </div>
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="დღე / ღამე">☀️</button>
     </div>
   </header>
 
-  <!-- 1. LANDING PAGE -->
   <div id="view-home">
     <div class="hero">
       <div class="badge" data-i18n="badge">QR + NFC ტექნოლოგია • 15 ₾</div>
@@ -106,7 +118,6 @@
     </div>
 
     <div class="grid">
-      <!-- Card 1: Pets & Valuables -->
       <div class="card">
         <div>
           <div class="card-icon">🐾🎒</div>
@@ -120,7 +131,6 @@
         </div>
       </div>
 
-      <!-- Card 2: Car Parking Sticker -->
       <div class="card">
         <div>
           <div class="card-icon">🚗📲</div>
@@ -134,7 +144,6 @@
         </div>
       </div>
 
-      <!-- Card 3: Smart Contact / vCard -->
       <div class="card">
         <div>
           <div class="card-icon">💳📇</div>
@@ -149,7 +158,6 @@
       </div>
     </div>
 
-    <!-- Order Form -->
     <div class="form-box" id="orderSection">
       <h2 data-i18n="form_title">შეუკვეთე ახლავე</h2>
       <p class="sub" data-i18n="form_sub">დააფიქსირეთ მოთხოვნა და მალე გადმოგირეკავთ!</p>
@@ -164,19 +172,19 @@
         </div>
         <div class="form-group">
           <label data-i18n="lbl_name">თქვენი სახელი</label>
-          <input type="text" id="ordName" required placeholder="მაგ: გიორგი" />
+          <input type="text" id="ordName" required />
         </div>
         <div class="form-group">
           <label data-i18n="lbl_phone">ტელეფონის ნომერი</label>
-          <input type="tel" id="ordPhone" required placeholder="5XX XX XX XX" />
+          <input type="tel" id="ordPhone" required />
         </div>
         <div class="form-group">
-          <label data-i18n="lbl_plate">წარწერა ბრელოკზე / ცხოველის სახელი / მანქანის ნომერი</label>
-          <input type="text" id="ordPlate" placeholder="მაგ: ჯეკა ან AA-123-BB" />
+          <label data-i18n="lbl_plate">წარწერა / სახელი / მანქანის ნომერი</label>
+          <input type="text" id="ordPlate" />
         </div>
         <div class="form-group">
           <label data-i18n="lbl_addr">ქალაქი / მისამართი მიწოდებისთვის</label>
-          <input type="text" id="ordAddress" required placeholder="მაგ: ქუთაისი / თბილისი" />
+          <input type="text" id="ordAddress" required />
         </div>
         <button type="submit" class="btn btn-green" id="ordSubmitBtn" data-i18n="submit_btn">შეკვეთის გაგზავნა</button>
         <div id="orderStatus" class="status-msg"></div>
@@ -184,9 +192,8 @@
     </div>
   </div>
 
-  <!-- 2. CLIENT / DEMO PROFILE VIEW -->
   <div id="view-profile" class="hidden">
-    <div id="profileLoader" style="text-align:center; padding:40px; color:var(--muted);">იტვირთება...</div>
+    <div id="profileLoader" style="text-align:center; padding:40px; color:var(--muted);" data-i18n="loading">იტვირთება...</div>
     
     <div id="profileCard" class="profile-card hidden">
       <div class="profile-type-pill" id="profPill"></div>
@@ -195,88 +202,85 @@
       <div class="profile-plate" id="profPlate"></div>
       <div class="profile-msg" id="profMessage"></div>
 
-      <div class="action-stack" id="profActions"></div>
+      <div class="action-stack">
+        <a id="btnCall" class="btn btn-green" href="#">📞 <span data-i18n="act_call">დარეკვა</span></a>
+        <a id="btnWhatsApp" class="btn btn-primary" target="_blank" href="#">💬 <span data-i18n="act_wa">WhatsApp-ზე მოწერა</span></a>
+        <button id="btnLocation" class="btn btn-outline" onclick="sendGPSLocation()">📍 <span data-i18n="act_loc">ზუსტი ლოკაციის გაგზავნა (WhatsApp)</span></button>
+        <button id="btnVCard" class="btn btn-primary hidden" onclick="downloadVCard()">📇 <span data-i18n="act_vcard">კონტაქტის შენახვა ტელეფონში</span></button>
+      </div>
 
       <button class="btn btn-outline" style="margin-top:20px;" onclick="goHome()" data-i18n="back_home">← მთავარ გვერდზე დაბრუნება</button>
     </div>
 
     <div id="profileNotFound" class="profile-card hidden">
       <h2 style="margin-bottom:10px;" data-i18n="not_found">პროფილი ვერ მოიძებნა</h2>
+      <p style="color:var(--muted); margin-bottom:18px;" data-i18n="not_found_sub">შეამოწმეთ QR კოდი ან სცადეთ თავიდან.</p>
       <button class="btn btn-primary" onclick="goHome()" data-i18n="back_home">← მთავარ გვერდზე დაბრუნება</button>
     </div>
   </div>
 
-  <!-- 3. ADMIN PANEL -->
   <div id="view-admin" class="hidden">
     <div class="admin-box" id="adminLoginBox">
       <h2 style="margin-bottom:6px;">ადმინისტრატორის შესვლა</h2>
       <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">QR გენერატორის გასახსნელად შეიყვანეთ პაროლი:</p>
       <div class="form-group">
-        <input type="password" id="adminPass" placeholder="პაროლი" />
+        <input type="password" id="adminPassInput" placeholder="პაროლი" />
       </div>
-      <button class="btn btn-primary" onclick="loginAdmin()">შესვლა</button>
-      <div id="adminErr" class="status-msg status-err hidden">პაროლი არასწორია!</div>
-      <button class="btn btn-outline" onclick="goHome()">← მთავარ გვერდზე დაბრუნება</button>
+      <button class="btn btn-primary" onclick="verifyAdmin()">შესვლა</button>
+      <div id="adminLoginErr" class="status-msg status-err hidden">არასწორი პაროლი!</div>
+      <button class="btn btn-outline" style="margin-top:12px;" onclick="goHome()">← უკან</button>
     </div>
 
     <div class="admin-box hidden" id="adminPanelBox">
-      <h2 style="margin-bottom:6px;">QR კოდის გენერატორი</h2>
-      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">აირჩიეთ რეჟიმი, ენა და ჩაწერეთ კლიენტის ID:</p>
-      
+      <h2 style="margin-bottom:12px;">QR კოდის გენერატორი</h2>
       <div class="form-group">
         <label>პროფილის რეჟიმი</label>
-        <select id="qrModeSelect">
-          <option value="pet">🐾 ცხოველი / ნივთი (GPS ლოკაციით)</option>
+        <select id="admType">
+          <option value="pet">🐾 ცხოველი / ნივთი (ლოკაციით)</option>
           <option value="car">🚗 მანქანის პარკინგის სტიკერი</option>
           <option value="card">💳 ჭკვიანი სავიზიტო ბარათი (vCard)</option>
         </select>
       </div>
-
       <div class="form-group">
         <label>ნაგულისხმევი ენა</label>
-        <select id="qrLangSelect">
+        <select id="admLang">
           <option value="ka">ქართული (KA)</option>
           <option value="en">English (EN)</option>
           <option value="ru">Русский (RU)</option>
         </select>
       </div>
-
       <div class="form-group">
-        <label>კლიენტის ID</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="qrClientId" placeholder="მაგ: x9k2m7p4" />
-          <button type="button" class="btn btn-outline" style="width:auto; margin-top:0; padding:0 14px;" onclick="generateSafeId()" title="დაცული შემთხვევითი ID">🎲</button>
+        <label>კლიენტის ID (ჩაწერეთ იგივე ID Google Sheets-ში)</label>
+        <div class="id-row">
+          <input type="text" id="admClientId" placeholder="მაგ: a8x92k" />
+          <button type="button" class="btn btn-outline" style="margin-top:0;" onclick="generateRandomId()" title="უსაფრთხო ID">🎲</button>
         </div>
       </div>
-
-      <button class="btn btn-green" onclick="generateQR()">შექმნა</button>
+      <button class="btn btn-green" onclick="buildQR()">შექმნა</button>
 
       <div id="qrOutput">
         <div id="qrcode"></div>
-        <p id="qrUrlText" style="font-size:0.8rem; color:var(--muted); word-break:break-all; margin-bottom:12px;"></p>
-        <button class="btn btn-primary" onclick="downloadPNG()">PNG გადმოწერა (სურათი)</button>
-        <button class="btn btn-outline" onclick="downloadSVG()">SVG გადმოწერა (ლაზერისთვის)</button>
-        <button class="btn btn-outline" onclick="copyNfcLink()">ლინკის კოპირება (NFC-სთვის)</button>
+        <p id="qrLinkText" style="font-size:0.8rem; color:var(--muted); word-break:break-all; margin-bottom:12px;"></p>
+        <button class="btn btn-primary" onclick="downloadQR('png')">PNG გადმოწერა</button>
+        <button class="btn btn-outline" onclick="downloadQR('svg')">SVG გადმოწერა (ლაზერისთვის)</button>
+        <button class="btn btn-outline" onclick="copyNFCLink()">ლინკის კოპირება (NFC-სთვის)</button>
       </div>
 
-      <button class="btn btn-outline" style="margin-top:20px;" onclick="logoutAdmin()">გასვლა</button>
+      <button class="btn btn-outline" style="margin-top:18px;" onclick="goHome()">← მთავარ გვერდზე</button>
     </div>
   </div>
 </div>
 
 <footer>
-  <div>© 2026 Gipovi.ge — Smart QR & NFC</div>
+  <div>© 2026 Gipovi.ge — QR & NFC Smart Tags</div>
   <button onclick="openAdmin()">Admin</button>
 </footer>
 
 <script>
-  // =========================================================================
-  // ჩასვით თქვენი უკვე არსებული GOOGLE APPS SCRIPT WEB APP URL აქ (1 ადგილას):
-  // =========================================================================
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrmNOoSV5WREQoHWTImtFuLz_8Lx_76xo-lq5eHnOltv9UjR_5dEe57zjKTC_WoNQNhw/exec";
+  const SCRIPT_URL = "ჩასვით_თქვენი_APPS_SCRIPT_URL_აქ";
 
   let currentLang = "ka";
-  let activeProfile = null;
+  let activeProfileData = null;
 
   const I18N = {
     ka: {
@@ -299,116 +303,120 @@
       opt_card: "💳 ჭკვიანი სავიზიტო QR / NFC (15 ₾)",
       lbl_name: "თქვენი სახელი",
       lbl_phone: "ტელეფონის ნომერი",
-      lbl_plate: "წარწერა ბრელოკზე / ცხოველის სახელი / მანქანის ნომერი",
+      lbl_plate: "წარწერა / სახელი / მანქანის ნომერი",
       lbl_addr: "ქალაქი / მისამართი მიწოდებისთვის",
       submit_btn: "შეკვეთის გაგზავნა",
-      order_ok: "შეკვეთა მიღებულია! მალე დაგიკავშირდებით.",
-      order_err: "შეცდომა გაგზავნისას, სცადეთ თავიდან.",
+      loading: "იტვირთება...",
+      act_call: "დარეკვა",
+      act_wa: "WhatsApp-ზე მოწერა",
+      act_loc: "ზუსტი ლოკაციის გაგზავნა (WhatsApp)",
+      act_vcard: "კონტაქტის შენახვა ტელეფონში",
       back_home: "← მთავარ გვერდზე დაბრუნება",
       not_found: "პროფილი ვერ მოიძებნა",
-      call: "📞 დარეკვა",
-      wa: "💬 WhatsApp-ზე მოწერა",
-      save_contact: "👤 კონტაქტის შენახვა",
-      loc_sms: "📍 ლოკაციის გაგზავნა (SMS)",
-      loc_wa: "📍 ლოკაციის გაგზავნა (WhatsApp)",
+      not_found_sub: "შეამოწმეთ QR კოდი ან სცადეთ თავიდან.",
       pill_pet: "🐾 დაკარგული ცხოველი / ნივთი",
-      pill_car: "🚗 ავტომობილის პარკინგი",
+      pill_car: "🚗 მანქანის პარკინგი",
       pill_card: "💳 ციფრული კონტაქტი",
-      default_car_msg: "ავტომობილი გიშლით ხელს? გთხოვთ დამიკავშირდეთ და მაშინვე გავიყვან.",
-      default_pet_msg: "თუ იპოვეთ, გთხოვთ დამიკავშირდეთ ან გამომიგზავნოთ ლოკაცია!",
-      default_card_msg: "დააჭირეთ კონტაქტის შენახვას ჩემი ნომრის ჩასაწერად."
+      order_ok: "✅ შეკვეთა მიღებულია! მალე დაგიკავშირდებით.",
+      order_err: "❌ შეცდომა გაგზავნისას, სცადეთ თავიდან."
     },
     en: {
-      badge: "QR + NFC Technology • 15 GEL",
-      hero_title: "Smart Tag & Sticker for Your Safety",
-      hero_sub: "Protect your pet, luggage, car, or share your contact number with a single tap.",
+      badge: "QR + NFC Technology • 15 ₾",
+      hero_title: "Smart QR & NFC Tags for Your Peace of Mind",
+      hero_sub: "Protect your pet, luggage, car, or share your contact details with a single tap or scan.",
       c1_title: "Pets & Valuables",
-      c1_desc: "Lightweight QR + NFC tag for collars, luggage, and keys. Finder shares live GPS location in seconds.",
-      c2_title: "Car Parking QR",
-      c2_desc: "Windshield sticker. If your car is blocking someone, they can contact you with one tap.",
-      c3_title: "Smart Contact QR",
+      c1_desc: "Lightweight QR + NFC tag for collars, luggage, and keys. Finders can send you their GPS location in seconds.",
+      c2_title: "Car Parking QR Sticker",
+      c2_desc: "Windshield QR sticker. If your car blocks someone, they can call or message you instantly.",
+      c3_title: "Smart Business Card",
       c3_desc: "NFC sticker or tag. Saves your phone number directly to contacts with a single tap.",
       order_btn: "Order Now",
       demo_btn: "Demo Profile",
-      form_title: "Order Now",
-      form_sub: "Submit your request and we will call you back shortly!",
+      form_title: "Place Your Order",
+      form_sub: "Fill in your details and we will contact you shortly!",
       lbl_type: "Product Type",
-      opt_pet: "🐾 Pet / Item QR+NFC Tag (15 GEL)",
-      opt_car: "🚗 Car Parking QR Sticker (15 GEL)",
-      opt_card: "💳 Smart Contact QR / NFC (15 GEL)",
+      opt_pet: "🐾 Pet / Item QR+NFC Tag (15 ₾)",
+      opt_car: "🚗 Car Parking QR Sticker (15 ₾)",
+      opt_card: "💳 Smart Business QR / NFC (15 ₾)",
       lbl_name: "Your Name",
       lbl_phone: "Phone Number",
-      lbl_plate: "Tag Text / Pet Name / Car Plate",
+      lbl_plate: "Tag Text / Pet Name / Plate Number",
       lbl_addr: "City / Delivery Address",
       submit_btn: "Submit Order",
-      order_ok: "Order received! We will contact you shortly.",
-      order_err: "Error sending order, please try again.",
+      loading: "Loading...",
+      act_call: "Call Owner",
+      act_wa: "Message on WhatsApp",
+      act_loc: "Send Exact GPS Location (WhatsApp)",
+      act_vcard: "Save Contact to Phone",
       back_home: "← Back to Home",
-      not_found: "Profile not found",
-      call: "📞 Call",
-      wa: "💬 Message on WhatsApp",
-      save_contact: "👤 Save Contact",
-      loc_sms: "📍 Send Location (SMS)",
-      loc_wa: "📍 Send Location (WhatsApp)",
+      not_found: "Profile Not Found",
+      not_found_sub: "Please check the QR code or try again.",
       pill_pet: "🐾 Lost Pet / Item",
-      pill_car: "🚗 Car Parking Contact",
+      pill_car: "🚗 Car Parking Alert",
       pill_card: "💳 Digital Contact",
-      default_car_msg: "Is my car blocking your way? Please contact me and I will move it right away.",
-      default_pet_msg: "If found, please call me or send your GPS location!",
-      default_card_msg: "Tap Save Contact to add my number to your phone."
+      order_ok: "✅ Order received! We will call you soon.",
+      order_err: "❌ Error sending order, please try again."
     },
     ru: {
       badge: "QR + NFC Технология • 15 ₾",
-      hero_title: "Умный брелок и стикер для вашей безопасности",
-      hero_sub: "Защитите питомца, чемодан, автомобиль или поделитесь номером телефона в одно касание.",
+      hero_title: "Умные QR и NFC брелоки и наклейки",
+      hero_sub: "Защитите питомца, чемодан, автомобиль или поделитесь контактами в одно касание.",
       c1_title: "Питомцы и вещи",
-      c1_desc: "Лёгкий QR + NFC брелок для ошейника, чемодана и ключей. Нашедший отправит GPS-локацию за секунды.",
-      c2_title: "Автовизитка QR",
-      c2_desc: "Стикер на лобовое стекло. Если авто мешает проезду, с вами свяжутся в одно касание.",
+      c1_desc: "Легкий QR + NFC брелок для ошейника, чемодана и ключей. Нашедший отправит GPS-локацию за секунды.",
+      c2_title: "Автовизитка (Парковка)",
+      c2_desc: "Наклейка на лобовое стекло. Если авто мешает проезду, с вами свяжутся в один клик.",
       c3_title: "Умная визитка QR",
-      c3_desc: "NFC стикер или брелок. Сохраняет ваш номер в телефонную книгу одним прикосновением.",
+      c3_desc: "NFC наклейка или брелок. Сохраняет ваш номер прямо в телефонную книгу в одно касание.",
       order_btn: "Заказать",
       demo_btn: "Демо профиль",
-      form_title: "Заказать сейчас",
-      form_sub: "Оставьте заявку, и мы скоро вам перезвоним!",
+      form_title: "Оформить заказ",
+      form_sub: "Оставьте заявку, и мы скоро с вами свяжемся!",
       lbl_type: "Тип продукта",
       opt_pet: "🐾 Брелок для питомца / вещей (15 ₾)",
-      opt_car: "🚗 Автовизитка QR на стекло (15 ₾)",
+      opt_car: "🚗 Автовизитка на стекло (15 ₾)",
       opt_card: "💳 Умная визитка QR / NFC (15 ₾)",
       lbl_name: "Ваше имя",
       lbl_phone: "Номер телефона",
-      lbl_plate: "Надпись / Кличка питомца / Номер авто",
+      lbl_plate: "Надпись / Кличка / Госномер авто",
       lbl_addr: "Город / Адрес доставки",
       submit_btn: "Отправить заказ",
-      order_ok: "Заказ принят! Мы скоро свяжемся с вами.",
-      order_err: "Ошибка отправки, попробуйте снова.",
+      loading: "Загрузка...",
+      act_call: "Позвонить",
+      act_wa: "Написать в WhatsApp",
+      act_loc: "Отправить GPS-локацию (WhatsApp)",
+      act_vcard: "Сохранить контакт в телефон",
       back_home: "← На главную",
       not_found: "Профиль не найден",
-      call: "📞 Позвонить",
-      wa: "💬 Написать в WhatsApp",
-      save_contact: "👤 Сохранить контакт",
-      loc_sms: "📍 Отправить локацию (SMS)",
-      loc_wa: "📍 Отправить локацию (WhatsApp)",
+      not_found_sub: "Проверьте QR-код или попробуйте снова.",
       pill_pet: "🐾 Потерянный питомец / вещь",
-      pill_car: "🚗 Парковка автомобиля",
+      pill_car: "🚗 Автовизитка / Парковка",
       pill_card: "💳 Цифровой контакт",
-      default_car_msg: "Мой автомобиль мешает проезду? Свяжитесь со мной, и я сразу его уберу.",
-      default_pet_msg: "Если вы нашли, пожалуйста, позвоните или отправьте локацию!",
-      default_card_msg: "Нажмите «Сохранить контакт», чтобы записать мой номер."
+      order_ok: "✅ Заказ принят! Мы скоро свяжемся с вами.",
+      order_err: "❌ Ошибка отправки, попробуйте еще раз."
     }
   };
 
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle("light-mode");
+    document.getElementById("themeToggle").textContent = isLight ? "🌙" : "☀️";
+    localStorage.setItem("gipovi_theme", isLight ? "light" : "dark");
+  }
+
   function setLang(lang) {
-    if (!I18N[lang]) return;
+    if (!I18N[lang]) lang = "ka";
     currentLang = lang;
-    ["ka", "en", "ru"].forEach(l => {
-      document.getElementById("lang-" + l).classList.toggle("active", l === lang);
-    });
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+    const btn = document.getElementById("lang-" + lang);
+    if (btn) btn.classList.add("active");
+
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
       if (I18N[lang][key]) el.textContent = I18N[lang][key];
     });
-    if (activeProfile) renderProfile(activeProfile);
+
+    if (activeProfileData) {
+      renderProfile(activeProfileData);
+    }
   }
 
   function showView(viewId) {
@@ -416,10 +424,11 @@
       document.getElementById(id).classList.add("hidden");
     });
     document.getElementById(viewId).classList.remove("hidden");
+    window.scrollTo(0, 0);
   }
 
   function goHome() {
-    activeProfile = null;
+    activeProfileData = null;
     history.replaceState(null, "", window.location.pathname);
     showView("view-home");
   }
@@ -432,7 +441,7 @@
   function detectMode(data, urlMode) {
     if (urlMode === "car" || urlMode === "card" || urlMode === "pet") return urlMode;
     const raw = ((data.plate || "") + " " + (data.message || "") + " " + (data.name || "")).toLowerCase();
-    if (raw.includes("[car]") || raw.includes("მანქანა") || raw.includes("პარკინგ") || /[a-z]{2}-\d{3}-[a-z]{2}/i.test(raw)) {
+    if (raw.includes("[car]") || raw.includes("მანქანა") || raw.includes("პარკინგ") || /[a-z]{2}-?\d{3}-?[a-z]{2}/i.test(raw)) {
       return "car";
     }
     if (raw.includes("[card]") || raw.includes("სავიზიტო") || raw.includes("vcard")) {
@@ -441,102 +450,83 @@
     return "pet";
   }
 
-  function openDemo(mode) {
-    const demos = {
-      pet: { name: "ჯეკა", phone: "+995555000000", plate: "პატრონი: გიორგი", message: "", photo: "", _mode: "pet" },
-      car: { name: "AA-777-BB", phone: "+995555000000", plate: "Toyota Prius", message: "", photo: "", _mode: "car" },
-      card: { name: "ნიკა ბერიძე", phone: "+995555000000", plate: "Gipovi.ge", message: "", photo: "", _mode: "card" }
-    };
-    activeProfile = demos[mode];
-    showView("view-profile");
-    document.getElementById("profileLoader").classList.add("hidden");
-    document.getElementById("profileNotFound").classList.add("hidden");
-    document.getElementById("profileCard").classList.remove("hidden");
-    renderProfile(activeProfile);
+  function cleanTag(str) {
+    return (str || "").replace(/\[car\]|\[card\]|\[pet\]/gi, "").trim();
   }
 
   function renderProfile(data) {
-    const t = I18N[currentLang];
+    activeProfileData = data;
     const mode = data._mode || "pet";
-    const cleanPhone = (data.phone || "").replace(/[^0-9+]/g, "");
-    const waPhone = cleanPhone.replace(/^\+/, "");
+    const t = I18N[currentLang];
 
-    const cleanPlate = (data.plate || "").replace(/\[(car|card|pet)\]/gi, "").trim();
-    const cleanMsg = (data.message || "").replace(/\[(car|card|pet)\]/gi, "").trim();
+    document.getElementById("profileLoader").classList.add("hidden");
+    document.getElementById("profileNotFound").classList.add("hidden");
+    document.getElementById("profileCard").classList.remove("hidden");
 
-    document.getElementById("profPill").textContent = t["pill_" + mode];
-    document.getElementById("profName").textContent = data.name || "";
-    document.getElementById("profPlate").textContent = cleanPlate;
+    const pill = document.getElementById("profPill");
+    const avatar = document.getElementById("profAvatar");
+    const btnLoc = document.getElementById("btnLocation");
+    const btnVCard = document.getElementById("btnVCard");
 
-    let msgText = cleanMsg;
-    if (!msgText) {
-      if (mode === "car") msgText = t.default_car_msg;
-      else if (mode === "card") msgText = t.default_card_msg;
-      else msgText = t.default_pet_msg;
-    }
-    document.getElementById("profMessage").textContent = msgText;
+    btnLoc.classList.add("hidden");
+    btnVCard.classList.add("hidden");
 
-    const avatarEl = document.getElementById("profAvatar");
-    if (data.photo) {
-      avatarEl.innerHTML = `<img src="${data.photo}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+    if (mode === "car") {
+      pill.textContent = t.pill_car;
+      avatar.innerHTML = "🚗";
+    } else if (mode === "card") {
+      pill.textContent = t.pill_card;
+      avatar.innerHTML = "💳";
+      btnVCard.classList.remove("hidden");
     } else {
-      avatarEl.textContent = mode === "car" ? "🚗" : (mode === "card" ? "👤" : "🐾");
+      pill.textContent = t.pill_pet;
+      avatar.innerHTML = "🐾";
+      btnLoc.classList.remove("hidden");
     }
 
-    const actions = document.getElementById("profActions");
-    actions.innerHTML = "";
-
-    if (cleanPhone) {
-      actions.innerHTML += `<a href="tel:${cleanPhone}" class="btn btn-green">${t.call}</a>`;
-      actions.innerHTML += `<a href="https://wa.me/${waPhone}" target="_blank" class="btn btn-primary">${t.wa}</a>`;
+    if (data.photo && data.photo.startsWith("http")) {
+      avatar.innerHTML = `<img src="${data.photo}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`;
     }
 
-    if (mode === "pet" && cleanPhone) {
-      actions.innerHTML += `<button class="btn btn-outline" onclick="sendLocation('wa', '${waPhone}')">${t.loc_wa}</button>`;
-      actions.innerHTML += `<button class="btn btn-outline" onclick="sendLocation('sms', '${cleanPhone}')">${t.loc_sms}</button>`;
-    }
+    document.getElementById("profName").textContent = cleanTag(data.name);
+    document.getElementById("profPlate").textContent = cleanTag(data.plate);
+    document.getElementById("profMessage").textContent = cleanTag(data.message);
 
-    if (cleanPhone) {
-      actions.innerHTML += `<button class="btn btn-outline" onclick="downloadVCard()">${t.save_contact}</button>`;
-    }
+    const cleanPhone = (data.phone || "").replace(/[^\d+]/g, "");
+    const waPhone = cleanPhone.replace(/^\+/, "");
+    document.getElementById("btnCall").href = "tel:" + cleanPhone;
+    document.getElementById("btnWhatsApp").href = "https://wa.me/" + waPhone;
   }
 
-  function sendLocation(type, phone) {
-    if (!navigator.geolocation) {
-      alert("GPS არ არის მხარდაჭერილი ამ ბრაუზერში");
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(pos => {
-      const link = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
-      const text = encodeURIComponent(`${activeProfile.name || ""}: ${link}`);
-      if (type === "wa") {
-        window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
-      } else {
-        window.location.href = `sms:${phone}?body=${text}`;
+  function openDemo(mode) {
+    showView("view-profile");
+    const demos = {
+      pet: {
+        _mode: "pet",
+        name: currentLang === "ka" ? "ჯეკა (პატრონი: ნინო)" : (currentLang === "ru" ? "Джека (Хозяйка: Нино)" : "Jeka (Owner: Nino)"),
+        plate: "QR + NFC Tag",
+        phone: "+995599000000",
+        message: currentLang === "ka" ? "თუ ჩემს ოთხფეხა მეგობარს იპოვით, გთხოვთ დამიკავშირდეთ ან გამომიგზავნოთ ლოკაცია!" : (currentLang === "ru" ? "Если вы нашли моего питомца, пожалуйста, позвоните или отправьте локацию!" : "If you found my pet, please call me or send your GPS location!")
+      },
+      car: {
+        _mode: "car",
+        name: currentLang === "ka" ? "გიორგი" : (currentLang === "ru" ? "Георгий" : "Giorgi"),
+        plate: "AA-777-BB",
+        phone: "+995599000000",
+        message: currentLang === "ka" ? "ავტომობილი გიშლით ხელს? დამირეკეთ ან მომწერეთ WhatsApp-ში, 2 წუთში გავიყვან!" : (currentLang === "ru" ? "Автомобиль мешает проезду? Позвоните или напишите в WhatsApp, уберу через 2 минуты!" : "Is my car blocking you? Call or message me on WhatsApp and I will move it right away!")
+      },
+      card: {
+        _mode: "card",
+        name: currentLang === "ka" ? "დავით ბერიძე" : (currentLang === "ru" ? "Давид Беридзе" : "David Beridze"),
+        plate: "Gipovi.ge • Smart NFC",
+        phone: "+995599000000",
+        message: currentLang === "ka" ? "დააჭირეთ ქვემოთ მოცემულ ღილაკს, რომ ჩემი ნომერი პირდაპირ შეინახოთ ტელეფონში." : (currentLang === "ru" ? "Нажмите кнопку ниже, чтобы сохранить мой номер в контакты." : "Tap the button below to save my contact directly to your phone.")
       }
-    }, () => {
-      alert("გთხოვთ ჩართოთ ლოკაცია (GPS) ტელეფონში");
-    });
+    };
+    renderProfile(demos[mode]);
   }
 
-  function downloadVCard() {
-    if (!activeProfile) return;
-    const vcard = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      `FN:${activeProfile.name || "Contact"}`,
-      `TEL;TYPE=CELL:${activeProfile.phone || ""}`,
-      "END:VCARD"
-    ].join("");
-    const blob = new Blob([vcard], { type: "text/vcard" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${activeProfile.name || "contact"}.vcf`;
-    a.click();
-  }
-
-  async function loadClient(id, urlMode, urlLang) {
-    if (urlLang && I18N[urlLang]) setLang(urlLang);
+  async function loadClientProfile(id, urlMode) {
     showView("view-profile");
     document.getElementById("profileLoader").classList.remove("hidden");
     document.getElementById("profileCard").classList.add("hidden");
@@ -545,37 +535,81 @@
     try {
       const res = await fetch(`${SCRIPT_URL}?id=${encodeURIComponent(id)}`);
       const data = await res.json();
-      document.getElementById("profileLoader").classList.add("hidden");
-
       if (data && data.found) {
         data._mode = detectMode(data, urlMode);
-        activeProfile = data;
-        document.getElementById("profileCard").classList.remove("hidden");
         renderProfile(data);
       } else {
+        document.getElementById("profileLoader").classList.add("hidden");
         document.getElementById("profileNotFound").classList.remove("hidden");
       }
-    } catch (e) {
+    } catch (err) {
       document.getElementById("profileLoader").classList.add("hidden");
       document.getElementById("profileNotFound").classList.remove("hidden");
     }
   }
 
-  // შეკვეთის გაგზავნა ზუსტად არსებულ Apps Script-ში (ცვლილებების გარეშე)
+  function sendGPSLocation() {
+    if (!activeProfileData) return;
+    const waPhone = (activeProfileData.phone || "").replace(/[^\d]/g, "");
+    if (!navigator.geolocation) {
+      window.open(`https://wa.me/${waPhone}`, "_blank");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        const mapUrl = `https://maps.google.com/?q=${lat},${lng}`;
+        const text = encodeURIComponent(`გამარჯობა! ვიპოვე თქვენი QR ბრელოკი (${cleanTag(activeProfileData.name)}). ლოკაცია: ${mapUrl}`);
+        window.open(`https://wa.me/${waPhone}?text=${text}`, "_blank");
+      },
+      () => {
+        const text = encodeURIComponent(`გამარჯობა! ვიპოვე თქვენი QR ბრელოკი (${cleanTag(activeProfileData.name)}).`);
+        window.open(`https://wa.me/${waPhone}?text=${text}`, "_blank");
+      }
+    );
+  }
+
+  function downloadVCard() {
+    if (!activeProfileData) return;
+    const name = cleanTag(activeProfileData.name);
+    const phone = (activeProfileData.phone || "").replace(/[^\d+]/g, "");
+    const note = cleanTag(activeProfileData.plate);
+    const vcard = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `FN:${name}`,
+      `TEL;TYPE=CELL:${phone}`,
+      `NOTE:${note}`,
+      "END:VCARD"
+    ].join("");
+
+    const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${name || "contact"}.vcf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function submitOrder(e) {
     e.preventDefault();
-    const t = I18N[currentLang];
     const btn = document.getElementById("ordSubmitBtn");
     const status = document.getElementById("orderStatus");
-    btn.disabled = true;
+    const t = I18N[currentLang];
 
-    const prodType = document.getElementById("ordType").value;
-    const rawPlate = document.getElementById("ordPlate").value.trim();
+    btn.disabled = true;
+    status.className = "status-msg";
+    status.style.display = "none";
+
+    const typeVal = document.getElementById("ordType").value;
+    const plateVal = document.getElementById("ordPlate").value.trim();
 
     const payload = {
       name: document.getElementById("ordName").value.trim(),
       phone: document.getElementById("ordPhone").value.trim(),
-      plate: `[${prodType}] ${rawPlate}`.trim(),
+      plate: `[${typeVal}] ${plateVal}`.trim(),
       address: document.getElementById("ordAddress").value.trim()
     };
 
@@ -583,29 +617,29 @@
       await fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      status.className = "status-msg status-ok";
       status.textContent = t.order_ok;
+      status.className = "status-msg status-ok";
       document.getElementById("orderForm").reset();
     } catch (err) {
-      status.className = "status-msg status-err";
       status.textContent = t.order_err;
+      status.className = "status-msg status-err";
     } finally {
       btn.disabled = false;
     }
   }
 
-  // Admin Panel (მუშაობს არსებულ ?action=auth&pass=... სერვერთან)
   function openAdmin() {
     showView("view-admin");
-    document.getElementById("adminLoginBox").classList.remove("hidden");
-    document.getElementById("adminPanelBox").classList.add("hidden");
-    document.getElementById("adminErr").classList.add("hidden");
   }
 
-  async function loginAdmin() {
-    const pass = document.getElementById("adminPass").value;
+  async function verifyAdmin() {
+    const pass = document.getElementById("adminPassInput").value;
+    const errBox = document.getElementById("adminLoginErr");
+    errBox.classList.add("hidden");
+
     try {
       const res = await fetch(`${SCRIPT_URL}?action=auth&pass=${encodeURIComponent(pass)}`);
       const data = await res.json();
@@ -613,85 +647,108 @@
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminPanelBox").classList.remove("hidden");
       } else {
-        document.getElementById("adminErr").classList.remove("hidden");
+        errBox.classList.remove("hidden");
       }
     } catch (e) {
-      document.getElementById("adminErr").classList.remove("hidden");
+      errBox.classList.remove("hidden");
     }
   }
 
-  function logoutAdmin() {
-    document.getElementById("adminPass").value = "";
-    goHome();
-  }
-
-  function generateSafeId() {
-    const chars = "abcdefghjkmnpqrstuvwxyz23456789";
-    const arr = new Uint8Array(8);
-    crypto.getRandomValues(arr);
+  function generateRandomId() {
+    const chars = "abcdefghijkmnpqrstuvwxyz23456789";
     let res = "";
-    for (let i = 0; i < 8; i++) res += chars[arr[i] % chars.length];
-    document.getElementById("qrClientId").value = res;
+    for (let i = 0; i < 8; i++) {
+      res += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    document.getElementById("admClientId").value = res;
   }
 
-  let currentQrUrl = "";
-  function generateQR() {
-    const id = document.getElementById("qrClientId").value.trim();
-    if (!id) return;
-    const mode = document.getElementById("qrModeSelect").value;
-    const lang = document.getElementById("qrLangSelect").value;
+  let lastGeneratedLink = "";
 
-    const params = new URLSearchParams();
-    params.set("id", id);
-    if (mode !== "pet") params.set("type", mode);
-    if (lang !== "ka") params.set("lang", lang);
+  function buildQR() {
+    const id = document.getElementById("admClientId").value.trim();
+    if (!id) return alert("შეიყვანეთ ID!");
+    const mode = document.getElementById("admType").value;
+    const lang = document.getElementById("admLang").value;
 
-    currentQrUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    const baseUrl = window.location.origin + window.location.pathname;
+    lastGeneratedLink = `${baseUrl}?id=${encodeURIComponent(id)}&type=${mode}&lang=${lang}`;
+
     const qrDiv = document.getElementById("qrcode");
     qrDiv.innerHTML = "";
-    new QRCode(qrDiv, { text: currentQrUrl, width: 200, height: 200 });
-    document.getElementById("qrUrlText").textContent = currentQrUrl;
+    new QRCode(qrDiv, {
+      text: lastGeneratedLink,
+      width: 200,
+      height: 200,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("qrLinkText").textContent = lastGeneratedLink;
     document.getElementById("qrOutput").style.display = "block";
   }
 
-  function downloadPNG() {
-    const canvas = document.querySelector("#qrcode canvas");
-    if (!canvas) return;
-    const a = document.createElement("a");
-    a.href = canvas.toDataURL("image/png");
-    a.download = `qr-${document.getElementById("qrClientId").value.trim()}.png`;
-    a.click();
+  function downloadQR(format) {
+    const id = document.getElementById("admClientId").value.trim() || "qr";
+    if (format === "png") {
+      const canvas = document.querySelector("#qrcode canvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `gipovi_${id}.png`;
+      a.click();
+    } else if (format === "svg") {
+      const canvas = document.querySelector("#qrcode canvas");
+      if (!canvas) return;
+      const size = canvas.width;
+      const ctx = canvas.getContext("2d");
+      const imgData = ctx.getImageData(0, 0, size, size).data;
+      let rects = "";
+      const step = 4;
+      for (let y = 0; y < size; y += step) {
+        for (let x = 0; x < size; x += step) {
+          const idx = (y * size + x) * 4;
+          if (imgData[idx] < 128) {
+            rects += `<rect x="${x}" y="${y}" width="${step}" height="${step}" fill="#000"/>`;
+          }
+        }
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="100%" height="100%" fill="#fff"/>${rects}</svg>`;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gipovi_${id}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
   }
 
-  function downloadSVG() {
-    const canvas = document.querySelector("#qrcode canvas");
-    if (!canvas) return;
-    const dataUrl = canvas.toDataURL("image/png");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><image href="${dataUrl}" width="200" height="200"/></svg>`;
-    const blob = new Blob([svg], { type: "image/svg+xml" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `qr-${document.getElementById("qrClientId").value.trim()}.svg`;
-    a.click();
-  }
-
-  function copyNfcLink() {
-    if (!currentQrUrl) return;
-    navigator.clipboard.writeText(currentQrUrl);
-    alert("NFC ლინკი დაკოპირდა!");
+  function copyNFCLink() {
+    if (!lastGeneratedLink) return;
+    navigator.clipboard.writeText(lastGeneratedLink);
+    alert("NFC ლინკი დაკოპირდა: " + lastGeneratedLink);
   }
 
   window.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("gipovi_theme") === "light") {
+      toggleTheme();
+    }
+
     const params = new URLSearchParams(window.location.search);
-    const idParam = params.get("id");
+    const idParam = params.get("id") || params.get("qr");
     const typeParam = params.get("type");
     const langParam = params.get("lang");
-    const hashId = window.location.hash.replace(/^#/, "").trim();
-    const targetId = idParam || hashId;
-    if (targetId) {
-      loadClient(targetId, typeParam, langParam);
+
+    if (langParam && I18N[langParam]) {
+      setLang(langParam);
     } else {
-      showView("view-home");
+      setLang("ka");
+    }
+
+    if (idParam) {
+      loadClientProfile(idParam, typeParam);
     }
   });
 </script>
